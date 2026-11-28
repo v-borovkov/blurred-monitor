@@ -1,0 +1,56 @@
+window.blurred-monitor-window { background-color: transparent; }
+.monitor-root-box { padding: 34px 54px 32px 54px; }
+.monitor-title { font-size: 20px; font-weight: 800; color: #F4F7FC; }
+.monitor-card-title { font-size: 14px; font-weight: 700; color: #F4F7FC; }
+.monitor-card-val { font-size: 16px; font-weight: 800; color: @accent_mid; }
+.monitor-card-sub { font-size: 12px; color: rgba(242, 245, 252, 0.68); }
+button.monitor-win-btn {
+min-height: 30px; min-width: 30px; padding: 0;
+border: 2px solid transparent; border-radius: 999px;
+background-color: #3a4152;
+background-image: linear-gradient(145deg, #4e586e 0%, #313847 100%),
+linear-gradient(145deg, rgba(135, 150, 178, 0.55) 0%, rgba(28, 33, 44, 0.85) 100%);
+background-origin: border-box; background-clip: padding-box, border-box;
+box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 2px 3px 6px rgba(12, 15, 22, 0.45);
+}
+button.monitor-win-btn:hover {
+background-image: linear-gradient(145deg, #566178 0%, #3a4254 100%),
+linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+}
+.monitor-win-ctrl > button.monitor-win-btn:first-child image { color: #f0a52a; }
+.monitor-win-ctrl > button.monitor-win-btn:nth-child(2) image { color: #2ecc71; }
+.monitor-win-ctrl > button.monitor-win-btn:last-child image { color: #ff5f56; }
+button.monitor-pill-btn {
+border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 700; color: #F4F7FC;
+border: 2px solid transparent; background-color: #3a4152;
+background-image: linear-gradient(145deg, #4e586e 0%, #313847 100%),
+linear-gradient(145deg, rgba(135, 150, 178, 0.55) 0%, rgba(28, 33, 44, 0.85) 100%);
+background-origin: border-box; background-clip: padding-box, border-box;
+box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 2px 3px 6px rgba(12, 15, 22, 0.45);
+}
+button.monitor-pill-btn.active, button.monitor-pill-btn:hover {
+background-image: linear-gradient(145deg, #566178 0%, #3a4254 100%),
+linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+}
+button.monitor-danger-btn {
+border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 700; color: #ffffff;
+background-image: linear-gradient(135deg, #e53935 0%, #b71c1c 100%); border: none;
+}
+button.monitor-proc-row {
+border-radius: 12px; padding: 8px 14px;
+background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+}
+button.monitor-proc-row:hover, button.monitor-proc-row.active {
+background-color: rgba(255, 255, 255, 0.12); border-color: @accent_mid;
+}
+.monitor-proc-name { font-size: 13px; font-weight: 700; color: #F4F7FC; }
+.monitor-proc-meta { font-size: 12px; color: rgba(242, 245, 252, 0.68); }
+.monitor-proc-accent { font-size: 12px; font-weight: 800; color: @accent_mid; }
+window.theme-light .monitor-title, window.theme-light .monitor-card-title,
+window.theme-light .monitor-proc-name, window.theme-light button.monitor-pill-btn { color: #181C24; }
+window.theme-light .monitor-card-sub, window.theme-light .monitor-proc-meta { color: rgba(24, 28, 36, 0.68); }
+window.theme-light button.monitor-pill-btn, window.theme-light button.monitor-win-btn {
+background-color: #eef1f7;
+background-image: linear-gradient(145deg, #ffffff 0%, #e4e8f0 100%),
+linear-gradient(145deg, rgba(160, 172, 194, 0.70) 0%, rgba(110, 122, 146, 0.85) 100%);
+}

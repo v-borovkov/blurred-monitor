@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Blurred System Monitor
+Comment=Frosted Superellipse CPU, Memory, Network & Process Monitor
+Exec=blurred_monitor
+Icon=/usr/local/share/icons/hicolor/scalable/apps/blurred_monitor.svg
+Categories=System;Monitor;
+Terminal=false
