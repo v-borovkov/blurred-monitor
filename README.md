@@ -1,5 +1,7 @@
 # Blurred System Monitor
 
+> **Note:** Blurred System Monitor is currently in **alpha**. While core features and automated tests are in place, please report any compositor-specific quirks or edge cases via GitHub Issues.
+
 Live system telemetry and process manager for the **Blurred Desktop Suite** on Wayfire/Wayland.
 
 ## Features
