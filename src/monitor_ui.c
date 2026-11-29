@@ -4,14 +4,14 @@
 static void on_draw_cpu_graph(GtkDrawingArea *area, cairo_t *cr, int width, int height, gpointer user_data)
 {
     (void)area;
-    MonitorState *state = (MonitorState *)user_data;
+    const MonitorState *state = (const MonitorState *)user_data;
     draw_sparkline_graph(cr, width, height, state->cpu_hist, HISTORY_LEN, 100.0);
 }
 
 static void on_draw_mem_graph(GtkDrawingArea *area, cairo_t *cr, int width, int height, gpointer user_data)
 {
     (void)area;
-    MonitorState *state = (MonitorState *)user_data;
+    const MonitorState *state = (const MonitorState *)user_data;
     draw_sparkline_graph(cr, width, height, state->mem_hist, HISTORY_LEN, 100.0);
 }
 

@@ -82,7 +82,7 @@ continue;
 }
 g_free(stat_path);
 char *lparen = strchr(stat_buf, '(');
-char *rparen = strrchr(stat_buf, ')');
+const char *rparen = strrchr(stat_buf, ')');
 if (!lparen || !rparen || rparen <= lparen)
 {
 g_free(stat_buf);
