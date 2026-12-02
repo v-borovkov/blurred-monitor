@@ -155,7 +155,7 @@ void on_draw_monitor_surface(GtkDrawingArea *area, cairo_t *cr, int width, int h
     cairo_pattern_t *hdr_grad = cairo_pattern_create_linear(x, y, x, y + hdr_center_h + hdr_ear_dip);
     if (bt->is_light)
     {
-        cairo_pattern_add_color_stop_rgb(hdr_grad, 0.00, 255.0 / 255.0, 255.0 / 255.0, 255.0 / 255.0);
+        cairo_pattern_add_color_stop_rgb(hdr_grad, 0.00, 1.0, 1.0, 1.0);
         cairo_pattern_add_color_stop_rgb(hdr_grad, 0.45, 244.0 / 255.0, 247.0 / 255.0, 252.0 / 255.0);
         cairo_pattern_add_color_stop_rgb(hdr_grad, 0.90, 232.0 / 255.0, 237.0 / 255.0, 245.0 / 255.0);
         cairo_pattern_add_color_stop_rgb(hdr_grad, 1.00, 224.0 / 255.0, 230.0 / 255.0, 240.0 / 255.0);
