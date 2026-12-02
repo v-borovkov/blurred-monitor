@@ -6,6 +6,14 @@
 
 #define HISTORY_LEN 60
 
+typedef enum {
+    PROC_SORT_PID = 0,
+    PROC_SORT_NAME,
+    PROC_SORT_STATE,
+    PROC_SORT_CPU,
+    PROC_SORT_MEM
+} ProcSortCol;
+
 typedef struct {
     int pid;
     char *name;
@@ -62,14 +70,29 @@ typedef struct {
 
     GtkWidget *sys_info_lbl;
 
-    /* Processes Tab */
+    /* Processes Tab & Sortable/Resizable Columns */
     GtkWidget *proc_search;
     GtkWidget *proc_list_box;
     GtkWidget *proc_count_lbl;
     GHashTable *prev_proc_ticks;
     guint64 prev_sys_ticks_delta;
-    gboolean sort_by_mem;
+
+    ProcSortCol sort_col;
+    gboolean sort_asc;
+    int col_pid_w;
+    int col_state_w;
+    int col_cpu_w;
+    int col_mem_w;
+
+    GtkWidget *hdr_pid_btn;
+    GtkWidget *hdr_name_btn;
+    GtkWidget *hdr_state_btn;
+    GtkWidget *hdr_cpu_btn;
+    GtkWidget *hdr_mem_btn;
+
+    gboolean context_menu_open;
     int selected_pid;
+    char *selected_name;
     GtkWidget *end_proc_btn;
 
     guint poll_timer_id;
@@ -86,6 +109,7 @@ void monitor_sysinfo_poll(MonitorState *state);
 void monitor_sysinfo_cleanup(MonitorState *state);
 
 /* monitor_procs.c */
+GtkWidget *build_proc_column_headers(MonitorState *state);
 void monitor_procs_refresh(MonitorState *state);
 void monitor_procs_cleanup(MonitorState *state);
 

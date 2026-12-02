@@ -1,56 +1,391 @@
-window.blurred-monitor-window { background-color: transparent; }
-.monitor-root-box { padding: 34px 54px 32px 54px; }
-.monitor-title { font-size: 20px; font-weight: 800; color: #F4F7FC; }
+window.blurred-monitor-window {
+    background-color: transparent;
+}
+
+.window-inner {
+    margin: 14px;
+}
+
+.squircle-header-content {
+    min-height: 68px;
+    padding: 8px 64px 0 64px;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+.monitor-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #F4F7FC;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
 .monitor-card-title { font-size: 14px; font-weight: 700; color: #F4F7FC; }
 .monitor-card-val { font-size: 16px; font-weight: 800; color: @accent_mid; }
 .monitor-card-sub { font-size: 12px; color: rgba(242, 245, 252, 0.68); }
-button.monitor-win-btn {
-min-height: 30px; min-width: 30px; padding: 0;
-border: 2px solid transparent; border-radius: 999px;
-background-color: #3a4152;
-background-image: linear-gradient(145deg, #4e586e 0%, #313847 100%),
-linear-gradient(145deg, rgba(135, 150, 178, 0.55) 0%, rgba(28, 33, 44, 0.85) 100%);
-background-origin: border-box; background-clip: padding-box, border-box;
-box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 2px 3px 6px rgba(12, 15, 22, 0.45);
+
+/* --- Joined View Switcher Capsule (matching blurred-files) --- */
+.joined-btn-group {
+    border: 2px solid transparent;
+    border-radius: 11px;
+    background-color: #3a4152;
+    background-image:
+        linear-gradient(to bottom, #4b5469 0%, #343b4b 100%),
+        linear-gradient(145deg, rgba(130, 144, 172, 0.55) 0%, rgba(32, 37, 48, 0.85) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        inset 0 -1px 1px rgba(18, 22, 30, 0.55),
+        2px 3px 6px rgba(12, 15, 22, 0.52);
 }
-button.monitor-win-btn:hover {
-background-image: linear-gradient(145deg, #566178 0%, #3a4254 100%),
-linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+
+.joined-btn-group > button.view-btn {
+    border: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    min-height: 26px;
+    padding: 0 12px;
+    color: #e6ecf5;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 140ms ease;
 }
-.monitor-win-ctrl > button.monitor-win-btn:first-child image { color: #f0a52a; }
-.monitor-win-ctrl > button.monitor-win-btn:nth-child(2) image { color: #2ecc71; }
-.monitor-win-ctrl > button.monitor-win-btn:last-child image { color: #ff5f56; }
-button.monitor-pill-btn {
-border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 700; color: #F4F7FC;
-border: 2px solid transparent; background-color: #3a4152;
-background-image: linear-gradient(145deg, #4e586e 0%, #313847 100%),
-linear-gradient(145deg, rgba(135, 150, 178, 0.55) 0%, rgba(28, 33, 44, 0.85) 100%);
-background-origin: border-box; background-clip: padding-box, border-box;
-box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 2px 3px 6px rgba(12, 15, 22, 0.45);
+
+.joined-btn-group > button.view-btn:first-child {
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 9px;
 }
-button.monitor-pill-btn.active, button.monitor-pill-btn:hover {
-background-image: linear-gradient(145deg, #566178 0%, #3a4254 100%),
-linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+
+.joined-btn-group > button.view-btn:last-child {
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
 }
+
+.joined-btn-group > button.view-btn:hover,
+.joined-btn-group > button.view-btn.active,
+.joined-btn-group > button.view-btn.active:hover {
+    color: @accent_start;
+    font-weight: 700;
+    background-image:
+        linear-gradient(to bottom, #52443a 0%, #3a312c 100%),
+        linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.30),
+        0 0 14px @accent_glow;
+}
+
+/* --- Inset Header Search (matching blurred-files) --- */
+entry.header-search {
+    min-height: 30px;
+    padding: 0 12px;
+    background-color: #2c3240;
+    background-image: linear-gradient(145deg, #252a36 0%, #373f50 100%);
+    color: #f3f5f8;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 11px;
+    font-size: 12px;
+    box-shadow:
+        inset 2px 2px 5px rgba(12, 15, 22, 0.65),
+        inset -1px -1px 3px rgba(255, 255, 255, 0.12);
+}
+
+entry.header-search:focus-within {
+    background-color: #232834;
+    background-image: none;
+    color: #ffffff;
+    border: 1.5px solid @accent_mid;
+    box-shadow:
+        0 0 12px @accent_glow,
+        inset 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Circular Window Controls (matching blurred-files) --- */
+button.win-ctrl-btn,
+button.win-ctrl-btn:active {
+    min-height: 30px;
+    min-width: 30px;
+    padding: 0;
+    color: #e6ecf5;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: #3a4152;
+    background-image:
+        linear-gradient(145deg, #4e586e 0%, #313847 100%),
+        linear-gradient(145deg, rgba(135, 150, 178, 0.55) 0%, rgba(28, 33, 44, 0.85) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+        -2px -2px 4px rgba(255, 255, 255, 0.08),
+        2px 3px 6px rgba(12, 15, 22, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    transition: all 120ms ease;
+}
+
+button.win-ctrl-btn:hover {
+    background-image:
+        linear-gradient(145deg, #566178 0%, #3a4254 100%),
+        linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        0 0 14px @accent_glow;
+}
+
+button.win-ctrl-btn image { -gtk-icon-size: 14px; }
+.monitor-win-ctrl > button.win-ctrl-btn:first-child image { color: #f0a52a; }
+.monitor-win-ctrl > button.win-ctrl-btn:nth-child(2) image { color: #2ecc71; }
+.monitor-win-ctrl > button.win-ctrl-btn:last-child image { color: #ff5f56; }
+
 button.monitor-danger-btn {
-border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 700; color: #ffffff;
-background-image: linear-gradient(135deg, #e53935 0%, #b71c1c 100%); border: none;
+    border-radius: 11px;
+    min-height: 30px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background-image: linear-gradient(135deg, #e53935 0%, #b71c1c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 3px 8px rgba(229, 57, 53, 0.32);
 }
+
+button.monitor-danger-btn:disabled {
+    opacity: 0.45;
+    box-shadow: none;
+}
+
+/* --- Sortable & Resizable Column Headers --- */
+.list-column-headers {
+    margin: 4px 36px 0 36px;
+    padding: 4px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+button.list-col-btn {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    min-height: 24px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    color: rgba(235, 240, 248, 0.65);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+button.list-col-btn:hover {
+    background: @accent_tint_soft;
+    color: @accent_start;
+}
+
+.list-col-resizer {
+    min-width: 8px;
+    min-height: 20px;
+    padding: 2px 0;
+}
+
+.list-col-resizer-bar {
+    min-width: 2px;
+    min-height: 14px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.14);
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.list-col-resizer:hover .list-col-resizer-bar,
+.list-col-resizer:active .list-col-resizer-bar {
+    background-color: @accent_mid;
+    box-shadow: 0 0 8px @accent_glow;
+}
+
+/* --- Process Rows & Scroll Area --- */
+.monitor-page-scroll {
+    padding: 6px 36px 8px 36px;
+}
+
+.monitor-page-scroll scrollbar.vertical slider {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    min-width: 5px;
+}
+
+.monitor-page-scroll scrollbar.vertical slider:hover {
+    background-color: @accent_mid;
+}
+
 button.monitor-proc-row {
-border-radius: 12px; padding: 8px 14px;
-background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 8px 16px;
+    background-image: linear-gradient(180deg,
+            rgba(56, 63, 78, 0.85) 0%,
+            rgba(42, 47, 60, 0.85) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
 }
-button.monitor-proc-row:hover, button.monitor-proc-row.active {
-background-color: rgba(255, 255, 255, 0.12); border-color: @accent_mid;
+
+button.monitor-proc-row:hover {
+    border-color: @accent_mid;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28), 0 0 12px @accent_glow;
 }
-.monitor-proc-name { font-size: 13px; font-weight: 700; color: #F4F7FC; }
-.monitor-proc-meta { font-size: 12px; color: rgba(242, 245, 252, 0.68); }
+
+button.monitor-proc-row.active {
+    background-image: linear-gradient(180deg, @accent_tint_strong 0%, @accent_tint_soft 100%);
+    border: 1.5px solid @accent_mid;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+
+.monitor-proc-name { font-size: 13px; font-weight: 600; color: #eef2f8; }
+button.monitor-proc-row.active .monitor-proc-name { color: @accent_start; font-weight: 700; }
+.monitor-proc-meta { font-size: 12px; font-weight: 500; color: rgba(235, 240, 248, 0.65); }
 .monitor-proc-accent { font-size: 12px; font-weight: 800; color: @accent_mid; }
-window.theme-light .monitor-title, window.theme-light .monitor-card-title,
-window.theme-light .monitor-proc-name, window.theme-light button.monitor-pill-btn { color: #181C24; }
-window.theme-light .monitor-card-sub, window.theme-light .monitor-proc-meta { color: rgba(24, 28, 36, 0.68); }
-window.theme-light button.monitor-pill-btn, window.theme-light button.monitor-win-btn {
-background-color: #eef1f7;
-background-image: linear-gradient(145deg, #ffffff 0%, #e4e8f0 100%),
-linear-gradient(145deg, rgba(160, 172, 194, 0.70) 0%, rgba(110, 122, 146, 0.85) 100%);
+
+/* --- Bottom Status Bar --- */
+.bottom-status-bar {
+    margin: 2px 36px 0 36px;
+    padding: 6px 14px 12px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-bar-label {
+    color: rgba(235, 240, 248, 0.62);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+/* --- Right-Click Context Popover --- */
+popover.context-popover contents {
+    background: #2b313e;
+    border-radius: 16px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.context-menu-box {
+    min-width: 196px;
+}
+
+button.context-menu-btn {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 7px 12px;
+    color: #eef2f8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+button.context-menu-btn:hover {
+    background: @accent_tint_soft;
+    color: @accent_start;
+}
+
+button.context-menu-btn.danger:hover {
+    background: rgba(231, 76, 60, 0.22);
+    color: #ff6b6b;
+}
+
+/* === Dynamic Suite Theme Overrides === */
+@define-color accent_start #FFB857;
+@define-color accent_mid #FF6B00;
+@define-color accent_end #D14000;
+@define-color accent_glow rgba(255, 107, 0, 0.45);
+@define-color accent_tint_soft rgba(255, 107, 0, 0.18);
+@define-color accent_tint_strong rgba(255, 107, 0, 0.28);
+
+/* === Frosted Alabaster Light Appearance === */
+window.theme-light .monitor-title,
+window.theme-light .monitor-card-title,
+window.theme-light .monitor-proc-name {
+    color: #181C24;
+    text-shadow: none;
+}
+
+window.theme-light .monitor-card-sub,
+window.theme-light .monitor-proc-meta,
+window.theme-light button.list-col-btn,
+window.theme-light .status-bar-label {
+    color: rgba(24, 28, 36, 0.68);
+}
+
+window.theme-light .joined-btn-group,
+window.theme-light button.win-ctrl-btn {
+    color: #181C24;
+    background-color: #E6ECF5;
+    background-image:
+        linear-gradient(to bottom, #FFFFFF 0%, #E2E8F2 100%),
+        linear-gradient(145deg, rgba(160, 174, 198, 0.65) 0%, rgba(120, 134, 158, 0.55) 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        2px 3px 6px rgba(15, 23, 42, 0.12);
+}
+
+window.theme-light .joined-btn-group > button.view-btn {
+    color: #181C24;
+}
+
+window.theme-light .joined-btn-group > button.view-btn:hover,
+window.theme-light .joined-btn-group > button.view-btn.active {
+    color: @accent_end;
+    background-image:
+        linear-gradient(to bottom, #FFFFFF 0%, #EDF2FA 100%),
+        linear-gradient(145deg, @accent_start 0%, @accent_mid 55%, @accent_end 100%);
+}
+
+window.theme-light entry.header-search {
+    background-color: #FFFFFF;
+    background-image: none;
+    color: #181C24;
+
+border-color: rgba(24, 28, 36, 0.18);
+}
+window.theme-light button.monitor-proc-row {
+background-color: rgba(255, 255, 255, 0.88);
+background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 244, 250, 0.92) 100%);
+border-color: rgba(24, 28, 36, 0.12);
+box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* --- Process Action Modal --- */
+window.monitor-modal-window {
+    background: transparent;
+}
+
+.monitor-modal-box {
+    background-color: #262b37;
+    background-image: linear-gradient(180deg, #323949 0%, #202530 100%);
+    border: 2px solid @accent_mid;
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 18px @accent_glow;
+}
+
+button.monitor-modal-btn {
+    border-radius: 11px;
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #eef2f8;
+    background-image: linear-gradient(to bottom, #4b5469 0%, #343b4b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+button.monitor-modal-btn:hover {
+    border-color: @accent_mid;
+    color: @accent_start;
+}
+
+window.monitor-modal-box button.monitor-danger-btn,
+.monitor-modal-box button.monitor-danger-btn {
+    min-height: 34px;
 }

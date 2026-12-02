@@ -6,3 +6,4 @@ Exec=blurred_monitor
 Icon=/usr/local/share/icons/hicolor/scalable/apps/blurred_monitor.svg
 Categories=System;Monitor;
 Terminal=false
+StartupWMClass=com.github.blurredmonitor
